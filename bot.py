@@ -4,7 +4,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import numpy as np, httpx
 from telegram import Update
 from telegram.ext import Application, CommandHandler, ContextTypes
-from apscheduler.schedulers.asyncio import AsyncIOScheduler
+from apscheduler.schedulers.background import BackgroundScheduler as AsyncIOScheduler
 
 TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
 FD = os.environ["FOOTBALL_DATA_TOKEN"]
