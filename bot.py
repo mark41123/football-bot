@@ -85,7 +85,7 @@ def predict(M):
 def pipeline():
     c = db()
     today = date.today()
-    data = fd_get("/matches", {"dateFrom": (today-timedelta(days=60)).isoformat(), "dateTo": today.isoformat()})
+    data = fd_get("/matches", {"dateFrom": (today-timedelta(days=9)).isoformat(), "dateTo": today.isoformat()})
     for m in data.get("matches", []): upsert(c, m)
     c.commit()
     rows = c.execute("SELECT id,hid,aid FROM matches WHERE status IN ('SCHEDULED','TIMED')").fetchall()
